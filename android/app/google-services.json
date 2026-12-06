@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "413589658342",
+    "project_id": "syria-taxi-8b380",
+    "storage_bucket": "syria-taxi-8b380.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:413589658342:android:aaa4b42fd9fb6cef6ff927",
+        "android_client_info": {
+          "package_name": "com.hacco.syria_taxi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_ly3Dn6iaOHFGctia8Mg_aIFOSGBk6-c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
