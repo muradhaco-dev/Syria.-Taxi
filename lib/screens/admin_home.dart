@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../models/driver_profile.dart';
+import '../services/auth_service.dart';
 import '../services/drivers_service.dart';
 import '../services/rides_service.dart';
+import 'auth_gate.dart';
 
 // ملاحظة: مع ربط Firebase، بوابة الدخول (AuthGate) لا توجّه إلى هنا
 // إلا إذا وُجدت وثيقة admins/{uid} للمستخدم المسجّل. أما في الوضع
@@ -17,10 +19,12 @@ class AdminHomeScreen extends StatefulWidget {
     super.key,
     required this.driversService,
     required this.ridesService,
+    this.authService,
   });
 
   final DriversService driversService;
   final RidesService ridesService;
+  final AuthService? authService;
 
   @override
   State<AdminHomeScreen> createState() => _AdminHomeScreenState();
@@ -67,7 +71,31 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('لوحة المشرف')),
+      appBar: AppBar(
+        title: const Text('لوحة المشرف'),
+        actions: [
+          if (widget.authService != null)
+            IconButton(
+              icon: const Icon(Icons.logout),
+              tooltip: 'تسجيل الخروج',
+              onPressed: () async {
+                await widget.authService!.signOut();
+                if (!context.mounted) return;
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(
+                    builder: (_) => AuthGate(
+                      firebaseReady: true,
+                      driversService: widget.driversService,
+                      ridesService: widget.ridesService,
+                      authService: widget.authService!,
+                    ),
+                  ),
+                  (_) => false,
+                );
+              },
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

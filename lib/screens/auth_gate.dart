@@ -36,6 +36,7 @@ Widget homeForRoute(
       return AdminHomeScreen(
         driversService: driversService,
         ridesService: ridesService,
+        authService: authService,
       );
     case AuthRoute.welcome:
     case AuthRoute.chooseRole:
